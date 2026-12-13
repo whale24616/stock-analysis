@@ -213,7 +213,7 @@ EN_GOOD_START = {"and", "but", "or", "so", "which", "while", "who", "where", "wh
 EN_KEEP_TOGETHER = ("air defences", "air defence", "jamming equipment", "shoots down", "several times", "keep paying",
                     "fuel tank", "knocked out", "comes down", "machine-gun trucks", "jet engine", "jet engines",
                     "comes from", "were shot", "were being", "a radar", "radar screen", "first need")  # word pairs a line must not split
-EN_SUB_MAXW = 1640  # px: widest English subtitle line (frame is 1920; box adds 48)
+EN_SUB_MAXW = 1720  # px: widest English subtitle line (frame is 1920; box adds 48)
 _EN_WW = {}
 
 
@@ -239,7 +239,7 @@ def chunks_en(text, maxw=EN_SUB_MAXW):
     unit = _en_width(["n"]) + 64 * 0.28 / 6  # about one character, in px
     if _en_width(words) <= maxw:
         return [text]
-    maxlen, minlen = maxw / unit, 16
+    maxlen, minlen = maxw / unit, 12
 
     def cost_chunk(i, j):  # words[i:j]
         L = _en_width(words[i:j]) / unit
