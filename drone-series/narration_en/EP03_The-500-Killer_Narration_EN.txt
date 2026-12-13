@@ -3,12 +3,12 @@ This time, it's a small drone that flies only a few kilometres.
 A drone about the size of two palms races low and fast across a field.
 The pilot sits in a trench a few kilometres away, wearing goggles.
 Whatever the drone's camera sees, the pilot sees too.
-Ten years ago, machines like this were hobby racers zipping around gym halls.
+Ten years ago, machines like this were hobby racers zipping around gyms.
 Today, they're one of the most common weapons on Ukraine's front line.
 One costs about 400 dollars, roughly the price of a smartphone.
 And the newest ones unspool a hair-thin glass thread behind them as they fly.
 It's a link that radio jamming can't cut.
-Today, let's break down, simply, how FPV drones work and why they changed the face of war.
+Today, let's break down, in simple terms, how FPV drones work and why they changed the face of war.
 
 In the first year of the war, small drones were mostly eyes.
 Store-bought camera drones found the enemy and told the artillery where to fire.
