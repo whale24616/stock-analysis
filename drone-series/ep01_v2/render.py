@@ -210,6 +210,9 @@ EN_GOOD_START = {"and", "but", "or", "so", "which", "while", "who", "where", "wh
                  "to", "than", "instead", "like", "as", "before", "after", "until", "into"}
 
 
+EN_KEEP_TOGETHER = ("air defences", "air defence", "jamming equipment", "shoots down", "several times", "keep paying",
+                    "fuel tank", "knocked out", "comes down", "machine-gun trucks", "jet engine", "jet engines",
+                    "comes from", "were shot", "were being", "a radar", "radar screen", "first need")  # word pairs a line must not split
 EN_SUB_MAXW = 1640  # px: widest English subtitle line (frame is 1920; box adds 48)
 _EN_WW = {}
 
@@ -257,6 +260,10 @@ def chunks_en(text, maxw=EN_SUB_MAXW):
                 c += 70
             if last.lower().strip(",") in EN_WEAK_END:
                 c += 150
+            pair = (last + " " + nxt).lower().strip(",.:;")
+            if any(pair.startswith(k) or k.startswith(pair) or pair == k for k in EN_KEEP_TOGETHER) \
+                    or any(k.split()[0] == last.lower() and nxt.lower().startswith(k.split()[1]) for k in EN_KEEP_TOGETHER):
+                c += 300
             if re.fullmatch(r"[\d,.]+", last) or last.lower() in {"five", "two", "fifteen", "thirty"}:
                 c += 150  # keep a number with its unit
         return c
