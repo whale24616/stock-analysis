@@ -203,7 +203,83 @@ def _cut_ok(p, cut):
     return True
 
 
+EN_WEAK_END = {"a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "from", "with", "and", "or", "but",
+               "as", "than", "its", "their", "his", "her", "our", "your", "this", "that", "these", "those",
+               "very", "so", "more", "less", "is", "are", "was", "be", "can", "could", "will", "would"}
+EN_GOOD_START = {"and", "but", "or", "so", "which", "while", "who", "where", "when", "because", "with", "from",
+                 "to", "than", "instead", "like", "as", "before", "after", "until", "into"}
+
+
+EN_SUB_MAXW = 1640  # px: widest English subtitle line (frame is 1920; box adds 48)
+_EN_WW = {}
+
+
+def _en_width(words):
+    """Pixel width of a subtitle line, measured exactly as draw_subtitle() draws it."""
+    from PIL import ImageDraw
+    if "d" not in _EN_WW:
+        _EN_WW["d"] = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        _EN_WW["f"] = font("sub", 58)
+    tot = 0.0
+    for w in words:
+        if w not in _EN_WW:
+            _EN_WW[w] = _EN_WW["d"].textlength(w, font=_EN_WW["f"])
+        tot += _EN_WW[w]
+    return tot + 64 * 0.28 * (len(words) - 1)
+
+
+def chunks_en(text, maxw=EN_SUB_MAXW):
+    """English: choose break points over the whole sentence (dynamic programming) so chunks are few,
+    balanced, break after punctuation or before a conjunction, and never leave a one- or two-word scrap."""
+    words = text.split()
+    n = len(words)
+    unit = _en_width(["n"]) + 64 * 0.28 / 6  # about one character, in px
+    if _en_width(words) <= maxw:
+        return [text]
+    maxlen, minlen = maxw / unit, 16
+
+    def cost_chunk(i, j):  # words[i:j]
+        L = _en_width(words[i:j]) / unit
+        if L > maxlen:
+            return None
+        c = 300 + (maxlen - L) ** 2 * 0.08
+        if L < minlen:
+            c += 400 + (minlen - L) * 40
+        if j < n:
+            last, nxt = words[j - 1], words[j]
+            if last[-1] in ",:;":
+                c -= 60
+            elif last[-1] in ".?!":
+                c -= 80
+            elif nxt.lower() in EN_GOOD_START:
+                c -= 25
+            else:
+                c += 70
+            if last.lower().strip(",") in EN_WEAK_END:
+                c += 150
+            if re.fullmatch(r"[\d,.]+", last) or last.lower() in {"five", "two", "fifteen", "thirty"}:
+                c += 150  # keep a number with its unit
+        return c
+
+    best = [0.0] + [None] * n
+    back = [0] * (n + 1)
+    for j in range(1, n + 1):
+        for i in range(j - 1, -1, -1):
+            c = cost_chunk(i, j)
+            if c is None:
+                break
+            if best[i] is not None and (best[j] is None or best[i] + c < best[j]):
+                best[j], back[j] = best[i] + c, i
+    out, j = [], n
+    while j > 0:
+        out.append(" ".join(words[back[j]:j]))
+        j = back[j]
+    return out[::-1]
+
+
 def chunks(text, maxlen=None):
+    if LANG == "en":
+        return chunks_en(text)
     maxlen = maxlen or (26 if LANG == "ko" else 44)
     """Split a sentence into display chunks at commas/spaces, each <= maxlen chars."""
     if len(text) <= maxlen:
