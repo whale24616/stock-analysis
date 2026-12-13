@@ -4,16 +4,16 @@ Picture that radar screen again.
 This time, the dot isn't crawling.
 Low and straight, it streaks across the screen in an instant.
 For the gun crews who learned to track drones by the sound of their engines, the time they have is now measured in seconds, not minutes.
-That's because of a new weapon Ukraine has brought out.
+The reason is a new weapon Ukraine has rolled out.
 It's built like a drone, launched like a drone, and costs far less than a cruise missile.
 But it flies like a missile.
-Today, let's break down, simply, how jet-powered missile-drones work, and why speed changes every calculation.
+Today, let's break down, in simple terms, how jet-powered missile-drones work, and why speed changes every calculation.
 
 In 2026, Ukraine is mixing jet drones and cruise missiles to strike weapons factories deep inside Russia.
 It started with the propeller drones we saw in episode one.
 Propeller drones proved that Ukraine could reach deep into Russia.
 But Russia didn't stand still.
-Machine-gun trucks, rooftop air defences and layers of radar tried harder and harder to catch slow drones.
+Russia used machine-gun trucks, rooftop air defences and layers of radar to get better at catching slow drones.
 So Ukraine built a new kind of weapon.
 In Ukraine, they call it the missile-drone.
 The first to be publicly named was Palianytsia, unveiled in August 2024.
@@ -62,7 +62,7 @@ Every air-defence weapon has a range it can reach.
 Think of it as an invisible bubble.
 A drone is only in danger while it's inside that bubble.
 Let's do a quick calculation.
-To keep the math simple, imagine an anti-aircraft gun that can fire out to about four kilometres, with a drone flying straight at it.
+To keep the numbers simple, imagine an anti-aircraft gun that can fire out to about four kilometres, with a drone flying straight at it.
 At 150 kilometres per hour, the drone spends about 95 seconds crossing that bubble.
 That's plenty of time to spot it, aim, and fire again and again.
 At 700 kilometres per hour, it crosses the same distance in about 20 seconds.
@@ -101,7 +101,7 @@ Jet engines, boosters and fast airframes cost far more than piston engines and f
 For the price of one missile-drone, you could buy several propeller drones.
 Second, it's hard to go far.
 Thirsty engines mean less range, less payload, or a bigger and more expensive aircraft.
-Flamingo is exactly the case of going bigger.
+Flamingo is exactly what going bigger looks like.
 Third, they run hot and loud, and depending on size they can be easier to see on radar.
 Most importantly, 700 kilometres per hour is fast for a drone, but slow for a fighter jet or an air-defence missile.
 Any weapon built to stop real cruise missiles can stop these too.
